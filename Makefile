@@ -21,6 +21,7 @@ software:
 		 labwc-session \
 		 mako \
 		 neovim \
+		 nmtui \
 		 podman \
 		 scdoc \
 		 stow \

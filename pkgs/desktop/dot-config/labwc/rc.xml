@@ -157,7 +157,7 @@
 
         <!-- Desktop control -->
         <keybind key="W-Return">
-            <action name="Execute" command="fuzzel --placeholder 'Run app...'" />
+            <action name="Execute" command="fuzzel" />
         </keybind>
         <keybind key="W-L">
             <action name="Execute" command="swaylock -f" />

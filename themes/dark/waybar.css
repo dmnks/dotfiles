@@ -1,5 +1,5 @@
 @define-color foreground white;
-@define-color background alpha(black, 0.1);
+@define-color background rgb(1,43,80);
 @define-color highlight alpha(white, 0.2);
 @define-color disabled alpha(white, 0.3);
 @define-color contour alpha(white, 0.7);
