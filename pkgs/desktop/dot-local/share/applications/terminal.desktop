@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Exec=footclient -a Terminal
-Icon=org.gnome.Terminal
+Icon=org.gnome.Ptyxis
 Terminal=false
 Categories=System;TerminalEmulator;
 Keywords=shell;prompt;command;commandline;

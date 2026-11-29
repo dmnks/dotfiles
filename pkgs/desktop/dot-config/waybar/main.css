@@ -9,7 +9,7 @@
 
 #waybar {
     color: @foreground;
-    background: linear-gradient(90deg, rgba(44,73,104,1) 100%, rgba(44,73,104,1) 100%);
+    background: @background;
 }
 
 button {
@@ -25,12 +25,13 @@ button {
 
 #workspaces button {
     color: @foreground;
-    border: 2px solid transparent;
+    /* border: 2px solid transparent; */
 }
 
 #workspaces button.active {
     color: @foreground;
-    border: 2px solid @contour;
+    /* border: 2px solid @contour; */
+    background-color: @highlight;
     transition: none;
 }
 
@@ -60,12 +61,12 @@ button {
 #custom-os {
     margin: 0 0.5em;
 }
-
-#network.disconnected,
-#pulseaudio.muted {
-    color: @disabled;
-    text-shadow: none;
-}
+/**/
+/* #network.disconnected, */
+/* #pulseaudio.muted { */
+/*     color: @disabled; */
+/*     text-shadow: none; */
+/* } */
 
 #custom-os {
     padding: 0 1em;
