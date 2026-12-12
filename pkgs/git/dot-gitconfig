@@ -37,7 +37,7 @@
     ra = rebase --abort
     cc = cherry-pick --continue
     cb = cherry-pick --abort
-    dd = "!f() { git range-diff \"$1^!\" \"$2^!\"; }; f"
+    dd = "!f() { git range-diff --creation-factor=100 \"$1^!\" \"$2^!\"; }; f"
     pr = "!f() { git fetch upstream pull/$1/head:pr-$1; git checkout pr-$1; }; f"
 [merge]
     tool = vimdiff
@@ -47,3 +47,5 @@
     verbose = true
 [init]
     defaultBranch = main
+[log]
+	follow = true
