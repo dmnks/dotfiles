@@ -1,0 +1,65 @@
+<interface>
+  <object class="GtkMenu" id="menu">
+    <property name="name">fedora-menu</property>
+    <property name="reserve-toggle-size">False</property>
+    <child>
+      <object class="GtkMenuItem" id="about">
+        <property name="label">About This Computer</property>
+      </object>
+    </child>
+    <child><object class="GtkSeparatorMenuItem"/></child>
+    <child>
+      <object class="GtkMenuItem" id="apps">
+        <property name="label">Applications…</property>
+      </object>
+    </child>
+    <child><object class="GtkSeparatorMenuItem"/></child>
+    <child>
+      <object class="GtkMenuItem" id="network">
+        <property name="label">Network Settings…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="sound">
+        <property name="label">Sound Settings…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="theme">
+        <property name="label">Toggle Appearance</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="wallpaper">
+        <property name="label">Change Wallpaper…</property>
+      </object>
+    </child>
+    <child><object class="GtkSeparatorMenuItem"/></child>
+    <child>
+      <object class="GtkMenuItem" id="sleep">
+        <property name="label">Sleep</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="restart">
+        <property name="label">Restart…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="poweroff">
+        <property name="label">Shut Down…</property>
+      </object>
+    </child>
+    <child><object class="GtkSeparatorMenuItem"/></child>
+    <child>
+      <object class="GtkMenuItem" id="lock">
+        <property name="label">Lock Screen</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="logout">
+        <property name="label">Log Out…</property>
+      </object>
+    </child>
+  </object>
+</interface>

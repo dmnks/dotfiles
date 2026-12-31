@@ -1,0 +1,4 @@
+@define-color field_bg rgba(32, 32, 40, 0.35);
+@define-color field_fg white;
+
+@import url("main.css");

@@ -15,7 +15,22 @@
     "custom/os": {
         "format": "<span font='22px'></span>",
         "cursor": false,
-        "tooltip": false
+        "tooltip": false,
+        "menu": "on-click",
+        "menu-file": "~/.config/waybar/fedora-menu.xml",
+        "menu-actions": {
+            "about": "~/bin/wbr about",
+            "apps": "fuzzel",
+            "network": "~/bin/wbr nmtui",
+            "sound": "flatpak run com.saivert.pwvucontrol",
+            "theme": "~/bin/wbr theme toggle",
+            "wallpaper": "~/bin/wbr wallpaper",
+            "sleep": "~/bin/lwc suspend",
+            "restart": "~/bin/wbr confirm restart",
+            "poweroff": "~/bin/wbr confirm poweroff",
+            "lock": "~/bin/lwc lock",
+            "logout": "~/bin/wbr confirm logout"
+        }
     },
 
     "ext/workspaces": {
@@ -39,6 +54,7 @@
         "interval": "once",
         "exec": "~/bin/wbr theme status",
         "on-click": "sleep 0.1; ~/bin/wbr theme toggle",
+        "on-click-right": "~/bin/wbr wallpaper",
         "cursor": false,
         "signal": 8
     },
@@ -49,7 +65,7 @@
         "format-on": "",
         "tooltip-format": "{controller_alias}\t{controller_address}",
         "tooltip-format-connected": "{device_enumerate}",
-        "tooltip-format-enumerate-connected": "{device_alias}\t {device_address}\t {device_battery_percentage}%",
+        "tooltip-format-enumerate-connected": "{device_alias} ({device_address}): {device_battery_percentage}%",
         "cursor": false
     },
 
@@ -98,10 +114,16 @@
     },
 
     "clock": {
-        "format": "{:%a %b %d  %H:%M }",
-        "min-length": 14,
+        "format": "{:%a %b %d  %H:%M} ",
+        "tooltip-format": "<span font='Adwaita Mono 18px'>{calendar}</span>",
         "on-click": "gnome-calendar",
         "cursor": false,
-        "tooltip": false
+        "calendar": {
+            "weeks-pos": "left",
+            "format": {
+                "weeks": "<b>W{}</b>",
+                "today": "<span background='#458588' foreground='white'><b>{}</b></span>"
+            }
+        }
     }
 }

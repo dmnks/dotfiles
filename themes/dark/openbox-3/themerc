@@ -5,49 +5,27 @@
 
 # @TODO: finish replacing the colors here
 
-
 # Menu
-menu.border.color: #d8a657
-menu.border.width: 1
-menu.overlap.x: -10
+menu.border.color: #504e4d
 
-menu.title.bg: Solid Flat
 menu.title.bg.color: #32302f
-menu.title.bg.shadow: 0
 menu.title.text.color: #d4be98
-menu.title.text.justify: Center
 
-menu.items.bg: Solid Flat
-menu.items.bg.color: #282828
+menu.items.bg.color: #32302f
 menu.items.text.color: #d4be98
-menu.items.disabled.text.color: #928374
+menu.items.disabled.text.color: #a89984
 
-menu.items.active.bg: Solid Flat
-menu.items.active.bg.color: #d8a657
-menu.items.active.text.color: #282828
-
-menu.separator.color: #45403d
-menu.separator.width: 1
-menu.separator.padding.width: 2
-menu.separator.padding.height: 6
+menu.separator.color: #504e4d
 
 # Active window
-window.active.border.color: #665c54
+window.active.border.color: #504e4d
 
-
-window.active.title.bg: flat solid
-window.active.title.bg.color: #3c3836
-window.active.title.separator.color: #1d2021
+window.active.title.bg.color: #32302f
+window.active.title.separator.color: #32302f
 window.active.client.color: #32302f
-window.active.text.justify: center
 
-window.active.label.bg: parentrelative
-window.active.label.text.color: #d4be98
+window.active.label.text.color: #ebdbb2
 
-window.active.handle.bg: flat solid
-window.active.handle.bg.color: #d8a657
-
-window.active.grip.bg: flat solid
 window.active.grip.bg.color: #1d2021
 
 window.active.button.unpressed.bg: parentrelative
@@ -78,25 +56,15 @@ window.active.button.max.toggled.hover.image.color: #a9b665
 # Inactive window
 window.inactive.border.color: #3c3836
 
-window.inactive.title.bg: flat solid
-window.inactive.title.bg.color: #1d2021
-window.inactive.title.separator.color: #3c3836
-window.inactive.client.color: #5a524c
-window.inactive.text.justify: center
+window.inactive.title.bg.color: #282828
+window.inactive.title.separator.color: #282828
 
-window.inactive.label.bg: parentrelative
-window.inactive.label.text.color: #928374
-
-window.inactive.handle.bg: flat solid
-window.inactive.handle.bg.color: #928374
-
-window.inactive.grip.bg: flat solid
 window.inactive.grip.bg.color: #3c3836
 
 window.inactive.button.unpressed.bg: parentrelative
-window.inactive.button.iconify.unpressed.image.color: #928374
-window.inactive.button.max.unpressed.image.color: #928374
-window.inactive.button.close.unpressed.image.color: #928374
+window.inactive.button.iconify.unpressed.image.color: #665c54
+window.inactive.button.max.unpressed.image.color: #665c54
+window.inactive.button.close.unpressed.image.color: #665c54
 
 window.inactive.button.pressed.bg: parentrelative
 window.inactive.button.iconify.pressed.image.color: #b47109
@@ -114,73 +82,26 @@ window.inactive.button.max.hover.image.color: #a9b665
 window.inactive.button.close.hover.image.color: #ea6962
 
 window.inactive.button.toggled.bg: parentrelative
-window.inactive.button.max.toggled.unpressed.image.color: #928374
+window.inactive.button.max.toggled.unpressed.image.color: #665c54
 window.inactive.button.max.toggled.pressed.image.color: #6c782e
 window.inactive.button.max.toggled.hover.image.color: #a9b665
 
 # OSD
-osd.border.width: 1
-osd.border.color: #d8a657
+osd.border.color: #504e4d
 
-osd.bg: flat solid
 osd.bg.color: #32302f
-osd.bg.shadow: 0
-osd.label.bg: flat solid
 osd.label.bg.color: #32302f
 osd.label.text.color: #d4be98
 
-osd.hilight.bg: Solid Flat
-osd.hilight.bg.color: #d8a657
-osd.unhilight.bg: flat solid
 osd.unhilight.bg.color: #32302f
 
-osd.button.unpressed.bg: flat border
 osd.button.unpressed.bg.color: #32302f
 osd.button.unpressed.text.color: #d4be98
-osd.button.unpressed.*.border.color: #928374
 
-osd.button.pressed.bg: flat border
-osd.button.pressed.bg.color: #d8a657
 osd.button.pressed.text.color: #282828
-osd.button.pressed.*.border.color: #928374
 
-osd.button.focused.bg: flat solid border
 osd.button.focused.bg.color: #32302f
 osd.button.focused.text.color: #d4be98
-osd.button.focused.*.border.color: #928374
 
 osd.button.focused.box.color: #d4be98
 osd.button.pressed.box.color: #282828
-
-osd.window-switcher.style-classic.item.padding.x: 10
-osd.window-switcher.style-classic.item.padding.y: 5
-osd.window-switcher.style-classic.item.active.border.color: #3584e4
-
-# Fonts
-window.active.label.text.font:shadow=n
-window.inactive.label.text.font:shadow=n
-menu.items.font:shadow=n
-# Uncomment line below and change <padding> to a number to enable menu item padding
-# menu.items.font:shadow=y:shadowtint=0:shadowoffset=<padding>
-menu.title.text.font:shadow=n
-
-
-# Everything else
-border.width: 1
-padding.width: 10
-padding.height: 10
-window.handle.width: 0
-window.client.padding.height: 0
-window.client.padding.width: 0
-window.label.text.justify: center
-#menu.overlap: 0
-
-# Custom
-window.active.shadow.size: 100
-window.inactive.shadow.size: 100
-osd.window-switcher.preview.border.width: 3
-osd.window-switcher.preview.border.color: #3584e4
-snapping.overlay.edge.bg.color: #3584e480
-snapping.overlay.region.bg.color: #3584e480
-window.titlebar.padding.width: 6
-window.titlebar.padding.height: 6

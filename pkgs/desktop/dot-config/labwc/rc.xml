@@ -71,7 +71,7 @@
         </context>
         <context name="Maximize">
             <mousebind button="Left" action="Click">
-                <action name="ResizeTo" width="1920" height="1200" />
+                <action name="ResizeTo" width="1810" height="1172" />
             </mousebind>
         </context>
     </mouse>
@@ -89,25 +89,13 @@
             <action name="PreviousWindow" />
         </keybind>
         <keybind key="A-Return">
-            <action name="Execute" command="footclient -a Terminal" />
+            <action name="Execute" command="footclient" />
         </keybind>
         <keybind key="A-F4">
             <action name="Close" />
         </keybind>
         <keybind key="A-KP_0">
             <action name="AutoPlace" policy="center" />
-        </keybind>
-        <keybind key="W-Up">
-            <action name="SnapToEdge" direction="center" />
-        </keybind>
-        <keybind key="W-Down">
-            <action name="UnSnap" />
-        </keybind>
-        <keybind key="W-Left">
-            <action name="SnapToEdge" direction="left" />
-        </keybind>
-        <keybind key="W-Right">
-            <action name="SnapToEdge" direction="right" />
         </keybind>
         <keybind key="A-Up">
             <action name="MoveToEdge" direction="up" />
@@ -133,24 +121,36 @@
         <keybind key="S-A-Right">
             <action name="GrowToEdge" direction="right" />
         </keybind>
-        <keybind key="A-Space">
+        <keybind key="A-F3">
             <action name="ShowMenu" menu="client-menu" />
+        </keybind>
+        <keybind key="W-Up">
+            <action name="SnapToEdge" direction="center" />
+        </keybind>
+        <keybind key="W-Down">
+            <action name="UnSnap" />
+        </keybind>
+        <keybind key="W-Left">
+            <action name="SnapToEdge" direction="left" />
+        </keybind>
+        <keybind key="W-Right">
+            <action name="SnapToEdge" direction="right" />
         </keybind>
 
         <!-- Workspace control -->
-        <keybind key="A-KP_1">
+        <keybind key="A-S-1">
             <action name="GoToDesktop" to="1" />
         </keybind>
-        <keybind key="A-KP_2">
+        <keybind key="A-S-2">
             <action name="GoToDesktop" to="2" />
         </keybind>
-        <keybind key="A-KP_3">
+        <keybind key="A-S-3">
             <action name="GoToDesktop" to="3" />
         </keybind>
-        <keybind key="A-KP_4">
+        <keybind key="A-S-4">
             <action name="GoToDesktop" to="4" />
         </keybind>
-        <keybind key="A-KP_5">
+        <keybind key="A-S-5">
             <action name="GoToDesktop" to="5" />
         </keybind>
         <keybind key="A-`">
@@ -158,13 +158,13 @@
         </keybind>
 
         <!-- Desktop control -->
-        <keybind key="W-Return">
+        <keybind key="A-Space">
             <action name="Execute" command="fuzzel" />
         </keybind>
         <keybind key="W-L">
-            <action name="Execute" command="swaylock -f" />
+            <action name="Execute" command="lwc lock" />
         </keybind>
-        <keybind key="W-F9" allowWhenLocked="yes">
+        <keybind key="W-F9">
             <action name="Execute" command="lwc suspend" />
         </keybind>
         <keybind key="W-N">

@@ -2,7 +2,6 @@
 
 SOURCE_DIR=$HOME/code/dotfiles/github/main/themes
 TARGET_DIR=$HOME/.themes/default
-source $HOME/.config/wallpaper.conf
 
 if [ "$(gsettings get org.gnome.desktop.interface color-scheme)" == "'default'" ]; then
     VARIANT=light
@@ -20,13 +19,9 @@ fi
 
 if [ $VARIANT == dark ]; then
     SCHEME=prefer-dark
-    BGIMAG=$BGIMAG_D
-    WAYBAR=$WAYBAR_D
     FOOTSG=SIGUSR1
 else
     SCHEME=default
-    BGIMAG=$BGIMAG_L
-    WAYBAR=$WAYBAR_L
     FOOTSG=SIGUSR2
 fi
 
@@ -34,28 +29,36 @@ if [ "$1" == "toggle" ]; then
     gsettings set org.gnome.desktop.interface color-scheme $SCHEME
 fi
 
+state="${XDG_STATE_HOME:-$HOME/.local/state}/wallpaper"
+BGIMAG="$state/$VARIANT"
+if [[ $1 == wallpaper ]]; then
+    [[ -f $2 ]] || exit 1
+    mkdir -p "$state" || exit 1
+    ln -sfnT -- "$(realpath -- "$2")" "$BGIMAG" || exit 1
+fi
+[[ -f $BGIMAG ]] || BGIMAG="$HOME/Pictures/Wallpapers/gruvbox-$VARIANT-qhd.png"
+
 killall -s $FOOTSG foot
 
-mkdir -p $TARGET_DIR
-ln -sf $SOURCE_DIR/$VARIANT/openbox-3 $TARGET_DIR/
+mkdir -p $HOME/.themes
+ln -sfnT $SOURCE_DIR/$VARIANT $TARGET_DIR
 
-mkdir -p ~/.config/fuzzel
-ln -sf $SOURCE_DIR/$VARIANT/fuzzel.ini ~/.config/fuzzel/
+mkdir -p ~/.config/gtklock
+ln -sf ~/.themes/default/gtklock.css ~/.config/gtklock/style.css
+ln -sfn "$BGIMAG" ~/.config/gtklock/wallpaper
+ln -sfn /var/lib/AccountsService/icons/$USER ~/.config/gtklock/avatar.png
 
-mkdir -p ~/.config/mako
-ln -sf $SOURCE_DIR/$VARIANT/mako/config ~/.config/mako/
-
-mkdir -p ~/.config/swaylock
-ln -sf $SOURCE_DIR/$VARIANT/swaylock ~/.config/swaylock/config
-
-{
-    echo "$WAYBAR"
-    cat "$SOURCE_DIR/$VARIANT/waybar.css"
-} > ~/.config/waybar/style.css
+if GRADIENT=$(waybar-gradient "$VARIANT" "$BGIMAG"); then
+    {
+        cat "$TARGET_DIR/waybar.css"
+        echo "$GRADIENT"
+        echo '@import url("main.css");'
+    } > ~/.config/waybar/style.css
+fi
 
 labwc --reconfigure
 killall swaybg >/dev/null 2>&1
-swaybg -i $BGIMAG -m fill >/dev/null 2>&1 &
+swaybg -i "$BGIMAG" -m fill >/dev/null 2>&1 &
 killall mako >/dev/null 2>&1
 mako >/dev/null 2>&1 &
 pgrep waybar >/dev/null && pkill -SIGRTMIN+8 waybar

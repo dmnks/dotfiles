@@ -1,6 +1,2 @@
-@define-color foreground white;
-@define-color highlight alpha(white, 0.2);
-@define-color disabled alpha(white, 0.3);
-@define-color contour alpha(white, 0.7);
-
-@import url("main.css");
+@define-color tooltip_bg #323232;
+@define-color tooltip_fg #ebdbb2;

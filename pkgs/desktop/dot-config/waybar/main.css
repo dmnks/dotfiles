@@ -9,7 +9,6 @@
 
 #waybar {
     color: @foreground;
-    background: linear-gradient(90deg, @bg_left, @bg_right);
 }
 
 button {
@@ -57,6 +56,10 @@ button {
     transition: none;
 }
 
+#clock {
+    font-feature-settings: "tnum";
+}
+
 #custom-os {
     margin: 0 0.5em;
 }
@@ -71,6 +74,66 @@ button {
     padding: 0 1em;
 }
 
-tooltip label {
-    font-family: Adwaita Mono;
+tooltip,
+tooltip decoration {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+window.popup {
+    background: transparent;
+}
+
+tooltip > box,
+window.popup.csd decoration {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+tooltip > box,
+#fedora-menu {
+    background: @tooltip_bg;
+    border: none;
+    border-radius: 10px;
+}
+
+tooltip > box {
+    margin: 0 12px 12px 12px;
+}
+
+tooltip label,
+#fedora-menu label {
+    font-weight: normal;
+    color: @tooltip_fg;
+    text-shadow: none;
+}
+
+tooltip label,
+#fedora-menu menuitem {
+    padding: 6px 10px;
+}
+
+#fedora-menu {
+    padding: 5px;
+    box-shadow: none;
+}
+
+#fedora-menu menuitem {
+    border-radius: 5px;
+}
+
+#fedora-menu menuitem:hover {
+    background: #3584e4;
+}
+
+#fedora-menu menuitem:hover label {
+    color: white;
+}
+
+#fedora-menu separator {
+    background: alpha(@tooltip_fg, 0.18);
+    min-height: 1px;
+    margin: 4px 10px;
 }

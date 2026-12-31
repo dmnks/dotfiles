@@ -7,7 +7,36 @@ showtui() {
     foot -c ~/.config/foot/xterm.ini --title "$@"
 }
 
+wallpaper() {
+    local file
+
+    file=$(zenity --file-selection \
+        --title="Choose wallpaper" \
+        --filename="$HOME/Pictures/Wallpapers/" \
+        --file-filter="Images | *.png *.jpg *.jpeg *.webp *.PNG *.JPG *.JPEG *.WEBP") || return 0
+
+    [[ -f $file ]] || return 0
+    ~/bin/set-theme wallpaper "$file"
+}
+
 case $CMD in
+    confirm)
+        case $1 in
+            restart)  label="Restart"; command=(systemctl reboot) ;;
+            poweroff) label="Shut Down"; command=(systemctl poweroff) ;;
+            logout)   label="Log Out"; command=(loginctl terminate-session "${XDG_SESSION_ID:-}") ;;
+            *) exit 1 ;;
+        esac
+        zenity --question --default-cancel --title="$label" --ok-label="$label" \
+            --text="$label? Unsaved work may be lost." || exit 0
+        exec "${command[@]}"
+        ;;
+    about)
+        exec /usr/bin/python3 "$HOME/.config/waybar/about.py"
+        ;;
+    wallpaper)
+        wallpaper
+        ;;
     theme)
         case $1 in
             status)
