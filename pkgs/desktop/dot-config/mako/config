@@ -1,7 +1,15 @@
 include=~/.themes/default/mako/config
 
-font=Adwaita Sans 13
-width=700
-padding=20
-border-color=#d8a657
+font=Adwaita Sans 16px
+width=480
+height=160
+margin=14,16
+padding=18,22
 border-size=1
+border-radius=10
+max-icon-size=40
+icon-border-radius=8
+progress-color=over #3584e440
+
+[body~=.]
+format=<span weight="bold" line_height="1.3">%s</span>\n%b
