@@ -4,7 +4,7 @@ set -euo pipefail
 case ${1:-} in
     light) tint=9 ;;
     dark)  tint=5 ;;
-    *) echo "Usage: waybar-gradient light|dark IMAGE" >&2; exit 2 ;;
+    *) echo "Usage: wbr gradient light|dark IMAGE" >&2; exit 2 ;;
 esac
 [[ $# == 2 && -f $2 ]] || { echo "Expected a wallpaper file" >&2; exit 2; }
 

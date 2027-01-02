@@ -48,17 +48,10 @@ ln -sf ~/.themes/default/gtklock.css ~/.config/gtklock/style.css
 ln -sfn "$BGIMAG" ~/.config/gtklock/wallpaper
 ln -sfn /var/lib/AccountsService/icons/$USER ~/.config/gtklock/avatar.png
 
-if GRADIENT=$(waybar-gradient "$VARIANT" "$BGIMAG"); then
-    {
-        cat "$TARGET_DIR/waybar.css"
-        echo "$GRADIENT"
-        echo '@import url("main.css");'
-    } > ~/.config/waybar/style.css
-fi
+~/bin/wbr style "$VARIANT" "$BGIMAG"
 
 labwc --reconfigure
 killall swaybg >/dev/null 2>&1
 swaybg -i "$BGIMAG" -m fill >/dev/null 2>&1 &
 killall mako >/dev/null 2>&1
 mako >/dev/null 2>&1 &
-pgrep waybar >/dev/null && pkill -SIGRTMIN+8 waybar

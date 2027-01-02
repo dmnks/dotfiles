@@ -1,5 +1,6 @@
 #!/bin/bash
 
+DIR="$HOME/.config/waybar"
 CMD=$1
 shift
 
@@ -19,7 +20,26 @@ wallpaper() {
     ~/bin/set-theme wallpaper "$file"
 }
 
+gradient() {
+    bash "$DIR/scripts/gradient.sh" "$@"
+}
+
+style() {
+    local css
+    css=$(cat ~/.themes/default/waybar.css && gradient "$@") || return 1
+
+    printf '%s\n' "$css" '@import url("main.css");' > "$DIR/style.css"
+
+    pkill -SIGRTMIN+8 -x waybar
+}
+
 case $CMD in
+    gradient)
+        gradient "$@"
+        ;;
+    style)
+        style "$@"
+        ;;
     confirm)
         case $1 in
             restart)  label="Restart"; command=(systemctl reboot) ;;
@@ -32,7 +52,7 @@ case $CMD in
         exec "${command[@]}"
         ;;
     about)
-        exec /usr/bin/python3 "$HOME/.config/waybar/about.py"
+        exec /usr/bin/python3 "$DIR/scripts/about.py"
         ;;
     wallpaper)
         wallpaper
