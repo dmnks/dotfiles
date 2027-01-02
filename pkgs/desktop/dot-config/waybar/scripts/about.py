@@ -31,6 +31,11 @@ def output(*args):
         return ""
 
 
+def compositor():
+    desktop = os.getenv("XDG_CURRENT_DESKTOP", "").partition(":")[0].lower()
+    return output("rpm", "-q", "--qf", "%{NAME} %{VERSION}", "--", desktop) or "Unknown"
+
+
 def graphics():
     cards = []
     for line in output("lspci", "-mm").splitlines():
@@ -74,14 +79,12 @@ def details():
     cpu = re.sub(r"^(\d+\w+ Gen )|\((R|TM)\)| CPU$", "", cpu)
     mem = re.search(r"MemTotal:\s+(\d+)", read("/proc/meminfo"))
     disk = shutil.disk_usage(Path.home())
-    version = output("labwc", "--version").partition(" (")[0]
-    version = re.sub(r"^labwc\s+", "", version, flags=re.I)
     return model, {
         "Processor": cpu,
         "Graphics": graphics(),
         "Memory": f"{int(mem[1]) / 2**20:.1f} GiB" if mem else "Unknown",
         "Storage": f"{disk.free / 2**30:.1f} GiB free of {disk.total / 2**30:.1f} GiB",
-        "Compositor": f"labwc {version}" if version else "labwc",
+        "Compositor": compositor(),
         "Kernel": f"{platform.release()} ({platform.machine()})",
         "Uptime": uptime(),
     }
