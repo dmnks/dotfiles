@@ -71,7 +71,21 @@
         </context>
         <context name="Maximize">
             <mousebind button="Left" action="Click">
-                <action name="ResizeTo" width="1810" height="1172" />
+                <action name="If">
+                    <query identifier="Tmux" />
+                    <then>
+                        <action name="ResizeTo" width="1810" height="1172" />
+                    </then>
+                </action>
+                <action name="If">
+                    <query identifier="*firefox*" />
+                    <then>
+                        <action name="ResizeTo" width="1600" height="1200" />
+                    </then>
+                </action>
+            </mousebind>
+            <mousebind button="Right" action="Click">
+                <action name="ToggleFullscreen" />
             </mousebind>
         </context>
     </mouse>
