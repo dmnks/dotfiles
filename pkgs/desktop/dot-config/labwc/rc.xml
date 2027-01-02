@@ -48,6 +48,9 @@
             <mousebind button="Left" action="Press">
                 <action name="None" />
             </mousebind>
+            <mousebind button="Right" action="Press">
+                <action name="None" />
+            </mousebind>
             <mousebind direction="Up" action="Scroll">
                 <action name="None" />
             </mousebind>
