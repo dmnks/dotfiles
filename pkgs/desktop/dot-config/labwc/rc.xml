@@ -111,7 +111,7 @@
         <keybind key="A-F4">
             <action name="Close" />
         </keybind>
-        <keybind key="A-KP_0">
+        <keybind key="A-0">
             <action name="AutoPlace" policy="center" />
         </keybind>
         <keybind key="A-Up">
