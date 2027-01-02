@@ -53,5 +53,7 @@ ln -sfn /var/lib/AccountsService/icons/$USER ~/.config/gtklock/avatar.png
 labwc --reconfigure
 killall swaybg >/dev/null 2>&1
 swaybg -i "$BGIMAG" -m fill >/dev/null 2>&1 &
+mkdir -p ~/.config/mako/icons
+ln -sfnT /usr/share/icons/hicolor/scalable ~/.config/mako/icons/40x40
 killall mako >/dev/null 2>&1
-mako >/dev/null 2>&1 &
+mako --icon-path="$HOME/.config/mako/icons" >/dev/null 2>&1 &
